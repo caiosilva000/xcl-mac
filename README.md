@@ -1,12 +1,13 @@
 # XCL Mac Native — Apple Silicon & macOS Compatibility Layer for Xbox Series X|S
 
 [![Discord](https://img.shields.io/badge/Discord-Join%20Community-5865F2?logo=discord&logoColor=white)](https://discord.gg/dYuNEsQMQ)
+[![Latest Release](https://img.shields.io/badge/Release-Stage%206.4-blue?logo=github)](https://github.com/utkarshxdev/xcl-mac/releases/tag/v0.1.0-stage6.4-menu)
 [![Mac cross-build](https://github.com/utkarshxdev/xcl-mac/actions/workflows/mac-cross.yml/badge.svg?branch=main)](https://github.com/utkarshxdev/xcl-mac/actions/workflows/mac-cross.yml?query=branch%3Amain)
 [![Stage 6: Ingame 3D Rendering](https://img.shields.io/badge/Status-Stage%206%20(Ingame%203D)-success?logo=apple&color=34D399)](https://github.com/utkarshxdev/xcl-mac)
 [![License: GPL-2.0](https://img.shields.io/badge/License-GPL%202.0-blue.svg)](LICENSE)
 [![Platform: macOS](https://img.shields.io/badge/Platform-macOS%20%7C%20Apple%20Silicon-black?logo=apple)](https://github.com/utkarshxdev/xcl-mac)
 
-**XCL Mac Native** (`utkarshxdev/xcl-mac`) is the dedicated, production-ready macOS and Apple Silicon distribution of [XCL](https://github.com/ivall/xcl) — the Xbox Series X|S (GDK) compatibility layer. 
+**XCL Mac Native** (`utkarshxdev/xcl-mac`) is an independent macOS and Apple Silicon downstream fork of [XCL](https://github.com/ivall/xcl) — the Xbox Series X|S (GDK) compatibility layer. It is maintained separately from upstream `ivall/xcl` and **does not claim compatibility with any recent or unreleased retail titles**.
 
 By executing console x86_64 code seamlessly via Apple's Rosetta 2 and mapping RDNA2 console GPU pipelines through DirectX 12 into Apple **D3DMetal (Game Porting Toolkit 2+)**, XCL enables GDK retail titles to run on macOS under Wine and CrossOver **without CPU emulation**.
 
@@ -81,7 +82,6 @@ All Mac-specific subsystems are strictly gated behind `crate::util::mac_host()` 
 |---|---|---|---|---|
 | **Minecraft Preview** | `Microsoft.MinecraftBeta` 1.18.3064.0 | ✅ | Fully playable | 60+ FPS, world generation, audio, gamepad |
 | **Unicorn Overlord** | `SEGAofAmericaInc.Pa253b0c1Y` 1.0.0.6 | ✅ | Fully playable | Full campaign, combat, 2D/3D sprites |
-| **Retail Titles** | Modern GDK Releases | 🚧 | Booting, menus, settings, intro movies | Real 3D scene loading; see telemetry analysis |
 | **Fortnite** | `436609B6.FortniteClient` 2.0.1461.7919 | ✅ | Boots to menus | Online-only title (requires epic servers) |
 | **XDefiant** | `Ubisoft.XDefiant-Game` 1.0.0.186 | ✅ | Boots to menus | Game servers shut down by publisher |
 
@@ -97,7 +97,11 @@ All Mac-specific subsystems are strictly gated behind `crate::util::mac_host()` 
 5. **D3D12 Agility SDK:** Place `D3D12Core.dll` into a `D3D12\` folder next to `xcl.exe` or configure `XCL_D3D12_DIR`.
 
 ### Pre-Built Binaries
-Download the latest `xcl-mac-wine-x86_64` build directly from the **[GitHub Actions Releases](https://github.com/utkarshxdev/xcl-mac/actions/workflows/mac-cross.yml)**.
+- **Latest Verified Release (Stage 6.4):**  
+  👉 **[Download `xcl-mac-stage6.4-menu.zip`](https://github.com/utkarshxdev/xcl-mac/releases/download/v0.1.0-stage6.4-menu/xcl-mac-stage6.4-menu.zip)** *(includes `xcl.exe`, `dxcompiler.dll`, `dxil.dll` — SHA-256: `d0cf51561411a8ebb83c66b043174ebc56226dc6df5ddae33463720a24263f23`)*
+- **Experimental Series S / Multi-Plane Pre-release (Run 15):**  
+  👉 **[Download `xcl-run15-window-checked.zip`](https://github.com/utkarshxdev/xcl-mac/releases/download/v0.1.0-stage6.4-run15-planes/xcl-run15-window-checked.zip)** *(includes `xcl.exe`, `dxcompiler.dll`, `dxil.dll` — SHA-256: `4ed9133051d74df5e30bc1be9c81d80773e5122711eaf743c72430dc32fc6d97`)*
+- View all releases on the **[GitHub Releases Page](https://github.com/utkarshxdev/xcl-mac/releases)** or automated CI builds on **[GitHub Actions](https://github.com/utkarshxdev/xcl-mac/actions/workflows/mac-cross.yml)**.
 
 ### Launch Command
 Launch your title through your Wine environment with the recommended Mac environment flags:

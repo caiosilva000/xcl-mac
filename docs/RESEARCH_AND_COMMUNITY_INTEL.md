@@ -63,7 +63,7 @@ export XCL_ACTIVITY=1
 export XCL_DUMP_THREADS_AT=150,160,165,175
 
 # Run with a 3.5 minute timeout
-timeout 210 wine64 xcl.exe run "C:\Games\GTA6\game_scarlett_master.exe" > run.stdout 2>&1
+timeout 210 wine64 xcl.exe run "C:\Games\YourTitle\title.exe" > run.stdout 2>&1
 
 # Parse results
 FENCE_LINE=$(grep "bottom-of-pipe writes still pending" xcl.log | tail -1)
