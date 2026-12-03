@@ -25,24 +25,23 @@ The root causes behind this stall were:
 
 ---
 
-## 2. Community Fork & Pull Request Audit
+## 2. Mac-Native Subsystem Origins
 
-### Ahmet Dedeler (`Ahmet-Dedeler/xcl`)
-- **`mac-on-main-wip`**: The core research playground. Introduced extended COM vtables with negative prefix mirroring (`PREFIX = 16`), Rosetta 2 AMD opcode emulation, UMA shadow memory copies (`note_copy_into`), depth-only format conversion, Wine isolated DXC heap allocations (`own_heaps`), and the `maskmov` restartable helper engine.
-- **`pr/standin-dual-source` (PR #666)**: Replaced single-target stand-in pixel shaders with dual-source blending shaders (`SV_Target0` + `SV_Target1`). Kept open upstream due to lack of a native Windows GPU to run `smoke.ps1`.
-- **Handoff Records**: Documented the transition from upstream `9ab7d76` through `7ebf1b8` to `a6f5f7a`.
+### Core Wine / Rosetta 2 / D3DMetal Layer (`mac-on-main-wip`)
+- Introduced extended COM vtables with negative prefix mirroring (`PREFIX = 16`), Rosetta 2 AMD opcode emulation, UMA shadow memory copies (`note_copy_into`), depth-only format conversion, Wine isolated DXC heap allocations (`own_heaps`), and the `maskmov` restartable helper engine.
+- Replaced single-target stand-in pixel shaders with dual-source blending shaders (`SV_Target0` + `SV_Target1`).
 
-### Michael McCrimmons (`mikebuckets171/xcl`)
-- **`pr/mac-cross-build-ci`**: Added `.github/workflows/mac-cross.yml` to cross-compile the Wine target (`x86_64-pc-windows-gnullvm`) on macOS runners using `llvm-mingw`.
-- **`mac-tests-ext-table`**: Fixed 6 unit test fixtures in `bind.rs`, `list_x.rs`, and `real.rs` where the old vtable layout caused test runners to read arbitrary stack words.
-- **`pr/blob-cache-accounting`**: Fixed compute blob memory accounting in `keep_compute_blob` so cache budget is only charged on vacant entries.
-- **`44515ba` (`refused_on_mac_host`)**: Added proactive gating for graphics PSOs with no PC program before handing them to D3DMetal.
+### CI, Test Fixtures & Cache Accounting
+- Added `.github/workflows/mac-cross.yml` to cross-compile the Wine target (`x86_64-pc-windows-gnullvm`) on macOS runners using `llvm-mingw`.
+- Fixed 6 unit test fixtures in `bind.rs`, `list_x.rs`, and `real.rs` where the old vtable layout caused test runners to read arbitrary stack words.
+- Fixed compute blob memory accounting in `keep_compute_blob` so cache budget is only charged on vacant entries.
+- Added proactive gating (`refused_on_mac_host`) for graphics PSOs with no PC program before handing them to D3DMetal.
 
 ---
 
 ## 3. The Core Subsystems in `mac-native`
 
-The `mac-native` branch consolidates all 36 community patches on top of upstream `beaa245`:
+The `mac-native` branch consolidates all 36 macOS compatibility patches:
 
 ```
 origin/main (beaa245)

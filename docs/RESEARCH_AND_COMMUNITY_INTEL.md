@@ -1,38 +1,6 @@
-# Community Research Intel & Technical Knowledge Base
+# Technical Knowledge Base & Mac Diagnostic Workflows
 
-This document consolidates external research, findings from leading community forks, diagnostic telemetry from Mac test runs, and architectural blueprints for automated agent workflows.
-
----
-
-## 1. Upstream & Competitor Intel: `DoubleGhosty/cool_fox` (`codec-d`)
-
-### Overview & Current Status (as of 2026-11-26)
-* **Repository:** `DoubleGhosty/cool_fox` (mirror of `codec-d/cool_fox`, based on `avatarmanz/VIctory-7900XTX`).
-* **Achievement:** Achieved active 3D world rendering (opening street, characters, dynamic lighting) sustained for 135+ seconds at ~54.3 ms/frame (~18–20 FPS).
-* **Target Hardware:** Windows 11, Intel i9-12900K, **64 GB RAM**, RTX 5090 / RX 7900 XTX.
-
-### Why it CANNOT Run Directly on Apple Silicon Macs
-* **Memory Explosion:** Peak process commit reached **34.42 GiB**. On 16 GB Apple Silicon unified memory, it triggers an instant kernel panic / system freeze due to massive swapping and `E_OUTOFMEMORY (0x8007000E)` aborts.
-* **Wine Incompatibilities:** Shader compiler panics on SM 5.1/6.6 under Wine; multi-threaded scheduler (`VICTORY_THIN`, `VICTORY_RELAY`) is hard-coded for Windows MSVC threads.
-
-### Cherry-Pickable Solutions for XCL
-The `docs/bug-journal.md` of `cool_fox` details fixes for rendering bugs that occur immediately after passing the loading sequence:
-
-1. **Series S 2-Plane Black Screen Fix:**
-   * *Problem:* Screen remains black after the video sequence finishes on Series S profiles.
-   * *Solution:* Read `RetailPlane` at a **72-byte stride** instead of default packing.
-2. **ExecuteIndirect Sizing:**
-   * *Problem:* An oversized indirect command list zeroes out subsequent draws.
-   * *Solution:* Default `VICTORY_INDIRECT_REST=0` so oversized records do not clear valid pipeline state.
-3. **Wave32 Transmissive & Alpha Prefilter Fix:**
-   * *Problem:* Character eyes, windshields, and particle effects render as black rectangles under 32-lane SIMD (Apple Silicon / NVIDIA).
-   * *Solution:* In `resource::Tracer`, do not prune dead join edges across lanes without checking `lanes.guards[b][i]`; prevents transmission buffer zeroing in `alphaResolve:CS_AlphTransmissionPrefilterMip`.
-4. **Facial Deformation Meshes:**
-   * *Problem:* Deformed or collapsed character face meshes.
-   * *Solution:* Restrict typed integer lowering (`bufferLoad.i32`/`bufferStore.i32`) to `d16` typed formats (`buffer_load_format_d16_*`).
-5. **Synchronous Bake Uploads:**
-   * *Problem:* Textures for pedestrian clothes, faces, and vehicles pop in as grey/neutral textures.
-   * *Solution:* Route one-shot bake uploads through a dedicated synchronous command list (`execute_sync_internal`) with immediate slot publication (`prepare_bake_slot`).
+This document consolidates diagnostic telemetry from Mac test runs and architectural blueprints for automated workflows.
 
 ---
 

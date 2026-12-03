@@ -7,13 +7,11 @@
 [![License: GPL-2.0](https://img.shields.io/badge/License-GPL%202.0-blue.svg)](LICENSE)
 [![Platform: macOS](https://img.shields.io/badge/Platform-macOS%20%7C%20Apple%20Silicon-black?logo=apple)](https://github.com/utkarshxdev/xcl-mac)
 
-**XCL Mac Native** (`utkarshxdev/xcl-mac`) is an independent macOS and Apple Silicon downstream fork of [XCL](https://github.com/ivall/xcl) — the Xbox Series X|S (GDK) compatibility layer. It is maintained separately from upstream `ivall/xcl` and **does not claim compatibility with any recent or unreleased retail titles**.
+**XCL Mac Native** (`utkarshxdev/xcl-mac`) is an open-source macOS and Apple Silicon Xbox Series X|S (GDK) compatibility layer. It **does not claim compatibility with any recent or unreleased retail titles**.
 
-By executing console x86_64 code seamlessly via Apple's Rosetta 2 and mapping RDNA2 console GPU pipelines through DirectX 12 into Apple **D3DMetal (Game Porting Toolkit 2+)**, XCL enables GDK retail titles to run on macOS under Wine and CrossOver **without CPU emulation**.
+By executing console x86_64 code seamlessly via Apple's Rosetta 2 and mapping RDNA2 console GPU pipelines through DirectX 12 into Apple **D3DMetal (Game Porting Toolkit 2+)**, XCL enables supported GDK titles to run on macOS under Wine and CrossOver **without CPU emulation**.
 
 XCL works only on unpacked game files you already own. It does not download, decrypt or unpack game packages (XVC / MSIXVC) and contains nothing for circumventing DRM. The repository holds no code, headers or binaries from the console SDK, no keys and no game data; the Windows components XCL relies on (XGameRuntime, XAudio2, D3D12, DXC) come from your own system or the public Windows SDK and are not distributed with XCL.
-
-This repository consolidates community breakthroughs from Ahmet Dedeler ([`Ahmet-Dedeler/xcl`](https://github.com/Ahmet-Dedeler/xcl)), Michael McCrimmons ([`mikebuckets171/xcl`](https://github.com/mikebuckets171/xcl)), and upstream PRs [#666](https://github.com/ivall/xcl/pull/666), [#541](https://github.com/ivall/xcl/pull/541), [#258](https://github.com/ivall/xcl/pull/258), and [#257](https://github.com/ivall/xcl/pull/257) on top of upstream `beaa245`.
 
 ---
 
@@ -55,7 +53,7 @@ All Mac-specific subsystems are strictly gated behind `crate::util::mac_host()` 
 
 ### 2. Apple D3DMetal & MetalFX Integration
 - **COM Vtable Prefix Mirroring (`PREFIX = 16`):** D3DMetal retrieves internal Metal encoders at negative offsets (`ext - 16`). Extended COM vtables mirror 16 prefix header words to guarantee reliable dispatch without memory corruption.
-- **Dual-Source Blending Stand-Ins:** Implements `SV_Target0` + `SV_Target1` stand-in pixel shaders (PR [#666](https://github.com/ivall/xcl/pull/666)), preventing D3DMetal pipeline creation rejections.
+- **Dual-Source Blending Stand-Ins:** Implements `SV_Target0` + `SV_Target1` stand-in pixel shaders, preventing D3DMetal pipeline creation rejections.
 - **Command-List Creation:** Device slot 73 distinguishes shader-cache sessions by their explicit interface IDs. On Mac hosts, console-only command-list IDs are translated to the standard PC graphics command-list interface.
 - **Depth-Only Format Mapping:** Automatically converts unsupported D3D12 depth-stencil views into compliant depth-only formats under D3DMetal.
 - **Mesh Shader Pipelines:** XCL translates console mesh shaders supplied in the amplification slot and splits large mesh outputs to fit D3D12 limits.
@@ -201,9 +199,7 @@ Status: Verification SUCCESSFUL! All Mac host subsystems present.
 
 ---
 
-## 📜 Credits & License
+## 📜 License & Notice
 
-- **Upstream Project:** [XCL](https://github.com/ivall/xcl) by `ivall`.
-- **Mac Research & Patches:** Ahmet Dedeler ([@Ahmet-Dedeler](https://github.com/Ahmet-Dedeler)), Michael McCrimmons ([@mikebuckets171](https://github.com/mikebuckets171)), and community contributors.
 - **License:** **GPL-2.0-only** (`LICENSE`). See `THIRD_PARTY.md` for third-party acknowledgments.
-- **Notice:** XCL is an independent compatibility layer and contains no proprietary code, SDK binaries, or keys. It operates exclusively on unpacked game files that you legally own.
+- **Notice:** XCL Mac Native is an independent open-source compatibility layer and contains no proprietary code, SDK binaries, or keys. It operates exclusively on unpacked game files that you legally own.
